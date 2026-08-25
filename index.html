@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>SmartChoiceFinds | Smart Finds. Better Choices.</title>
+
+  <meta name="description"
+        content="SmartChoiceFinds helps you discover useful home, garden, organization and everyday products worth considering.">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #ffffff;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    /* HEADER */
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #eeeeee;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      color: #111;
+    }
+
+    .logo span {
+      color: #b88a25;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: #b88a25;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #faf8f2, #ffffff);
+      padding: 85px 20px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 7vw, 68px);
+      line-height: 1.05;
+      margin-bottom: 22px;
+      color: #111;
+    }
+
+    .hero h1 span {
+      color: #b88a25;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: auto;
+      font-size: 19px;
+      color: #555;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 30px;
+      background: #111;
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .button:hover {
+      background: #b88a25;
+      transform: translateY(-2px);
+    }
+
+    /* SECTION */
+    section {
+      padding: 75px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title h2 {
+      font-size: 36px;
+      margin-bottom: 10px;
+      color: #111;
+    }
+
+    .section-title p {
+      color: #666;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    /* PRODUCTS */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .product {
+      border: 1px solid #e8e8e8;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+      transition: 0.2s;
+    }
+
+    .product:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.09);
+    }
+
+    .product-image {
+      height: 190px;
+      background: #f5f2ea;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 65px;
+    }
+
+    .product-content {
+      padding: 22px;
+    }
+
+    .product h3 {
+      margin-bottom: 10px;
+      font-size: 21px;
+    }
+
+    .product p {
+      color: #666;
+      font-size: 15px;
+    }
+
+    .product-link {
+      display: inline-block;
+      margin-top: 15px;
+      color: #9a7018;
+      font-weight: bold;
+    }
+
+    /* WHY US */
+    .why {
+      background: #faf9f5;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .feature {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      text-align: center;
+      border: 1px solid #eee;
+    }
+
+    .feature-icon {
+      font-size: 40px;
+      margin-bottom: 15px;
+    }
+
+    .feature h3 {
+      margin-bottom: 10px;
+    }
+
+    .feature p {
+      color: #666;
+      font-size: 15px;
+    }
+
+    /* FAQ */
+    .faq {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    details {
+      border-bottom: 1px solid #ddd;
+      padding: 20px 5px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    details p {
+      padding-top: 12px;
+      color: #666;
+    }
+
+    /* ABOUT */
+    .about {
+      background: #111;
+      color: white;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about-photo {
+      min-height: 380px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #c7b083, #f0e9d9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 30px;
+      color: #111;
+    }
+
+    .about-photo strong {
+      font-size: 28px;
+    }
+
+    .about h2 {
+      font-size: 40px;
+      margin-bottom: 20px;
+    }
+
+    .about p {
+      color: #ddd;
+      margin-bottom: 15px;
+    }
+
+    /* TESTIMONIAL AREA */
+    .community {
+      background: #faf9f5;
+    }
+
+    .notice {
+      max-width: 800px;
+      margin: auto;
+      text-align: center;
+      background: white;
+      border: 1px solid #e5e5e5;
+      padding: 30px;
+      border-radius: 10px;
+    }
+
+    .notice h3 {
+      margin-bottom: 12px;
+    }
+
+    .notice p {
+      color: #666;
+    }
+
+    /* CONTACT */
+    .contact {
+      text-align: center;
+    }
+
+    .contact p {
+      max-width: 650px;
+      margin: 0 auto;
+      color: #666;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #111;
+      color: #bbb;
+      padding: 35px 0;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    footer strong {
+      color: white;
+    }
+
+    .disclosure {
+      max-width: 800px;
+      margin: 15px auto 0;
+      font-size: 12px;
+      color: #888;
+    }
+
+    /* MOBILE */
+    @media (max-width: 800px) {
+
+      nav {
+        display: none;
+      }
+
+      .hero {
+        padding: 65px 15px;
+      }
+
+      .hero p {
+        font-size: 17px;
+      }
+
+      .products,
+      .features,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 55px 0;
+      }
+
+      .section-title h2 {
+        font-size: 30px;
+      }
+
+      .about-photo {
+        min-height: 260px;
+      }
+
+      .about h2 {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container nav">
+
+      <div class="logo">
+        SmartChoice<span>Finds</span>
+      </div>
+
+      <nav>
+        <a href="#finds">Finds</a>
+        <a href="#why">Why Us</a>
+        <a href="#faq">FAQ</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <div class="container">
+
+      <h1>
+        Smart Finds.<br>
+        <span>Better Choices.</span>
+      </h1>
+
+      <p>
+        Welcome to SmartChoiceFinds — a place for discovering
+        useful, practical and interesting products for your home
+        and everyday life.
+      </p>
+
+      <a href="#finds" class="button">
+        Explore Our Finds
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- FEATURED FINDS -->
+  <section id="finds">
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Featured Finds</h2>
+
+        <p>
+          We're always looking for products that can make
+          everyday life a little easier.
+        </p>
+      </div>
+
+
+      <div class="products">
+
+        <div class="product">
+
+          <div class="product-image">
+            🏠
+          </div>
+
+          <div class="product-content">
+
+            <h3>Home Essentials</h3>
+
+            <p>
+              Helpful products and ideas for making your
+              home more comfortable and organized.
+            </p>
+
+            <a href="#" class="product-link">
+              View Finds →
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <div class="product">
+
+          <div class="product-image">
+            🌱
+          </div>
+
+          <div class="product-content">
+
+            <h3>Garden Finds</h3>
+
+            <p>
+              Discover useful tools, supplies and ideas
+              for your outdoor space.
+            </p>
+
+            <a href="#" class="product-link">
+              View Finds →
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <div class="product">
+
+          <div class="product-image">
+            🧰
+          </div>
+
+          <div class="product-content">
+
+            <h3>Tools & Projects</h3>
+
+            <p>
+              Product ideas for DIY projects, repairs
+              and getting things done around the house.
+            </p>
+
+            <a href="#" class="product-link">
+              View Finds →
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- WHY SMARTCHOICEFINDs -->
+  <section class="why" id="why">
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <h2>Why SmartChoiceFinds?</h2>
+
+        <p>
+          We want finding useful products to feel simple,
+          helpful and straightforward.
+        </p>
+
+      </div>
+
+
+      <div class="features">
+
+        <div class="feature">
+
+          <div class="feature-icon">🔎</div>
+
+          <h3>Discover</h3>
+
+          <p>
+            Find products and ideas worth taking a closer look at.
+          </p>
+
+        </div>
+
+
+        <div class="feature">
+
+          <div class="feature-icon">💡</div>
+
+          <h3>Compare</h3>
+
+          <p>
+            Learn about different options before making a decision.
+          </p>
+
+        </div>
+
+
+        <div class="feature">
+
+          <div class="feature-icon">❤️</div>
+
+          <h3>Choose Smarter</h3>
+
+          <p>
+            Our goal is to help you make confident purchasing decisions.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FAQ -->
+  <section id="faq">
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <h2>Frequently Asked Questions</h2>
+
+        <p>
+          A few things you may want to know about SmartChoiceFinds.
+        </p>
+
+      </div>
+
+
+      <div class="faq">
+
+        <details>
+          <summary>What is SmartChoiceFinds?</summary>
+
+          <p>
+            SmartChoiceFinds is a product discovery website
+            designed to help shoppers find useful products,
+            ideas and recommendations.
+          </p>
+        </details>
+
+
+        <details>
+          <summary>What types of products will you feature?</summary>
+
+          <p>
+            We plan to focus on home improvement, home organization,
+            tools, garden products and other useful everyday finds.
+          </p>
+        </details>
+
+
+        <details>
+          <summary>Do you sell the products directly?</summary>
+
+          <p>
+            SmartChoiceFinds may provide links to products sold
+            by other retailers. We do not manufacture or directly
+            sell the products featured on this website.
+          </p>
+        </details>
+
+
+        <details>
+          <summary>How does SmartChoiceFinds make money?</summary>
+
+          <p>
+            Some links on this website may be affiliate links.
+            If you purchase something after clicking one of our
+            links, we may receive a commission at no additional
+            cost to you.
+          </p>
+        </details>
+
+
+        <details>
+          <summary>Can I contact SmartChoiceFinds?</summary>
+
+          <p>
+            Yes. You can contact us using the information provided
+            in the Contact section below.
+          </p>
+        </details>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- COMMUNITY -->
+  <section class="community">
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <h2>Built With Shoppers in Mind</h2>
+
+      </div>
+
+
+      <div class="notice">
+
+        <h3>We're just getting started.</h3>
+
+        <p>
+          As SmartChoiceFinds grows, we'll continue adding
+          helpful product guides, comparisons and recommendations.
+          We believe honest information helps people make better
+          choices.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+
+    <div class="container about-grid">
+
+      <div class="about-photo">
+
+        <strong>
+          SmartChoiceFinds
+        </strong>
+
+      </div>
+
+
+      <div>
+
+        <h2>About SmartChoiceFinds</h2>
+
+        <p>
+          SmartChoiceFinds was created with a simple idea:
+          finding useful products shouldn't have to be complicated.
+        </p>
+
+        <p>
+          We're building a place where shoppers can discover
+          practical products, explore ideas and learn more before
+          deciding what is right for them.
+        </p>
+
+        <p>
+          Our focus is on useful information, easy-to-understand
+          recommendations and helping visitors make choices
+          that fit their needs.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <h2>Let's Connect</h2>
+
+        <p>
+          Have a question or suggestion?
+          We'd love to hear from you.
+        </p>
+
+      </div>
+
+      <a href="mailto:hello@smartchoicefinds.com" class="button">
+        Contact Us
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+
+    <div class="container">
+
+      <strong>SmartChoiceFinds</strong>
+
+      <p>
+        Smart Finds. Better Choices.
+      </p>
+
+      <p class="disclosure">
+        Affiliate Disclosure: SmartChoiceFinds may participate
+        in affiliate programs. This means we may earn a commission
+        when visitors make qualifying purchases through certain links.
+        This does not increase the price you pay.
+      </p>
+
+      <p style="margin-top:20px;">
+        © 2026 SmartChoiceFinds. All rights reserved.
+      </p>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
