@@ -1,783 +1,261 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>SmartChoiceFinds | Smart Finds. Better Choices.</title>
-
-  <meta name="description" content="SmartChoiceFinds helps you discover useful products, smart home finds, everyday essentials, and products worth checking out.">
-
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    :root {
-      --black: #11110f;
-      --dark: #191814;
-      --gold: #c99a2e;
-      --gold-light: #e0b84b;
-      --cream: #f7f4ed;
-      --gray: #bdbab2;
-      --white: #ffffff;
-      --border: rgba(201,154,46,.35);
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--black);
-      color: var(--white);
-      line-height: 1.6;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    /* HEADER */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: rgba(17,17,15,.96);
-      border-bottom: 1px solid rgba(255,255,255,.12);
-      backdrop-filter: blur(10px);
-    }
-
-    .nav {
-      max-width: 1150px;
-      margin: auto;
-      padding: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .logo {
-      font-size: 27px;
-      font-weight: 800;
-      letter-spacing: -1px;
-    }
-
-    .logo span {
-      color: var(--gold-light);
-    }
-
-    nav {
-      display: flex;
-      gap: 25px;
-      align-items: center;
-    }
-
-    nav a {
-      color: #ddd;
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    nav a:hover {
-      color: var(--gold-light);
-    }
-
-    /* HERO */
-    .hero {
-      min-height: 720px;
-      display: flex;
-      align-items: center;
-      text-align: center;
-      background:
-        radial-gradient(circle at 50% 20%, rgba(201,154,46,.16), transparent 35%),
-        linear-gradient(135deg, #151512, #0d0d0c);
-      padding: 80px 20px;
-    }
-
-    .hero-inner {
-      max-width: 950px;
-      margin: auto;
-    }
-
-    .eyebrow {
-      color: var(--gold-light);
-      text-transform: uppercase;
-      letter-spacing: 4px;
-      font-size: 13px;
-      font-weight: bold;
-      margin-bottom: 20px;
-    }
-
-    .hero h1 {
-      font-size: clamp(48px, 10vw, 92px);
-      line-height: .98;
-      letter-spacing: -4px;
-      margin-bottom: 30px;
-    }
-
-    .hero h1 span {
-      color: var(--gold-light);
-    }
-
-    .hero p {
-      max-width: 700px;
-      margin: auto;
-      color: #c7c5be;
-      font-size: clamp(18px, 3vw, 23px);
-    }
-
-    .buttons {
-      margin-top: 38px;
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 16px 30px;
-      border-radius: 8px;
-      font-weight: 800;
-      transition: .2s;
-    }
-
-    .btn-gold {
-      background: var(--gold);
-      color: #111;
-    }
-
-    .btn-gold:hover {
-      background: var(--gold-light);
-      transform: translateY(-2px);
-    }
-
-    .btn-outline {
-      border: 1px solid rgba(255,255,255,.3);
-      color: white;
-    }
-
-    .btn-outline:hover {
-      border-color: var(--gold);
-      color: var(--gold-light);
-    }
-
-    /* SECTIONS */
-    section {
-      padding: 90px 20px;
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: auto;
-    }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 50px;
-    }
-
-    .section-heading h2 {
-      font-size: clamp(36px, 6vw, 58px);
-      letter-spacing: -2px;
-      margin-bottom: 15px;
-    }
-
-    .section-heading p {
-      color: var(--gray);
-      max-width: 650px;
-      margin: auto;
-      font-size: 18px;
-    }
-
-    /* CATEGORIES */
-    .categories {
-      background: #121210;
-    }
-
-    .category-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .category {
-      min-height: 210px;
-      padding: 30px;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      background: linear-gradient(145deg, #211f19, #151511);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      transition: .25s;
-    }
-
-    .category:hover {
-      transform: translateY(-5px);
-      border-color: var(--gold-light);
-    }
-
-    .category-icon {
-      font-size: 40px;
-      margin-bottom: auto;
-    }
-
-    .category h3 {
-      font-size: 23px;
-      margin-bottom: 5px;
-    }
-
-    .category p {
-      color: var(--gray);
-      font-size: 14px;
-    }
-
-    /* FEATURED */
-    .featured {
-      background: var(--black);
-    }
-
-    .find-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .find-card {
-      background: #1a1915;
-      border: 1px solid rgba(255,255,255,.12);
-      border-radius: 18px;
-      overflow: hidden;
-      transition: .25s;
-    }
-
-    .find-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--gold);
-    }
-
-    .product-placeholder {
-      height: 210px;
-      background:
-        radial-gradient(circle at center, rgba(201,154,46,.18), transparent 55%),
-        #24221b;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 58px;
-    }
-
-    .find-content {
-      padding: 25px;
-    }
-
-    .tag {
-      color: var(--gold-light);
-      text-transform: uppercase;
-      font-size: 11px;
-      font-weight: bold;
-      letter-spacing: 2px;
-    }
-
-    .find-content h3 {
-      font-size: 22px;
-      margin: 8px 0;
-    }
-
-    .find-content p {
-      color: var(--gray);
-      font-size: 14px;
-      margin-bottom: 18px;
-    }
-
-    .learn {
-      color: var(--gold-light);
-      font-weight: bold;
-      font-size: 14px;
-    }
-
-    /* WHY US */
-    .why {
-      background: #f5f1e8;
-      color: #171612;
-    }
-
-    .why .section-heading p {
-      color: #666158;
-    }
-
-    .why-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 25px;
-    }
-
-    .why-card {
-      padding: 30px;
-      background: white;
-      border-radius: 16px;
-      border: 1px solid #ddd7ca;
-    }
-
-    .why-card .number {
-      color: var(--gold);
-      font-size: 32px;
-      font-weight: 900;
-    }
-
-    .why-card h3 {
-      margin: 10px 0;
-      font-size: 21px;
-    }
-
-    .why-card p {
-      color: #68645c;
-      font-size: 15px;
-    }
-
-    /* ABOUT */
-    .about {
-      background: #151411;
-    }
-
-    .about-box {
-      max-width: 850px;
-      margin: auto;
-      text-align: center;
-      padding: 50px 25px;
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      background: linear-gradient(145deg,#211f19,#121210);
-    }
-
-    .about-box h2 {
-      font-size: 40px;
-      margin-bottom: 20px;
-    }
-
-    .about-box p {
-      color: #c2bfb6;
-      font-size: 17px;
-      margin-bottom: 20px;
-    }
-
-    /* NEWSLETTER */
-    .join {
-      background:
-        radial-gradient(circle at center, rgba(201,154,46,.15), transparent 50%),
-        #11110f;
-      text-align: center;
-    }
-
-    .join-box {
-      max-width: 750px;
-      margin: auto;
-    }
-
-    .join h2 {
-      font-size: clamp(35px, 6vw, 55px);
-      margin-bottom: 15px;
-    }
-
-    .join p {
-      color: var(--gray);
-      margin-bottom: 28px;
-    }
-
-    /* DISCLOSURE */
-    .disclosure {
-      background: #0b0b0a;
-      padding: 30px 20px;
-      text-align: center;
-    }
-
-    .disclosure p {
-      max-width: 800px;
-      margin: auto;
-      color: #85827b;
-      font-size: 12px;
-    }
-
-    /* FOOTER */
-    footer {
-      background: #080807;
-      padding: 45px 20px;
-      text-align: center;
-      border-top: 1px solid rgba(255,255,255,.1);
-    }
-
-    footer .logo {
-      margin-bottom: 15px;
-    }
-
-    footer p {
-      color: #77746e;
-      font-size: 13px;
-    }
-
-    .footer-links {
-      margin: 20px 0;
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .footer-links a {
-      color: #aaa69d;
-      font-size: 13px;
-    }
-
-    .footer-links a:hover {
-      color: var(--gold-light);
-    }
-
-    /* MOBILE */
-    @media (max-width: 750px) {
-      nav {
-        display: none;
-      }
-
-      .hero {
-        min-height: 650px;
-        padding: 60px 18px;
-      }
-
-      .hero h1 {
-        letter-spacing: -2px;
-      }
-
-      .category-grid,
-      .find-grid,
-      .why-grid {
-        grid-template-columns: 1fr;
-      }
-
-      section {
-        padding: 70px 18px;
-      }
-
-      .category {
-        min-height: 190px;
-      }
-    }
-  </style>
-</head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SmartChoiceFinds | Smart Finds. Better Choices.</title>
+
+<meta name="description" content="SmartChoiceFinds helps families discover smart products, home ideas, deals, and useful finds from trusted stores.">
+
+<style>
+
+* {
+ box-sizing: border-box;
+ margin: 0;
+ padding: 0;
+ font-family: Arial, sans-serif;
+}
+
+body {
+ background: #f7f5ef;
+ color: #333;
+ line-height: 1.6;
+}
+
+header {
+ background: #2f6b3f;
+ color: white;
+ padding: 30px 20px;
+ text-align: center;
+}
+
+header h1 {
+ font-size: 38px;
+ margin-bottom: 10px;
+}
+
+header p {
+ font-size: 18px;
+}
+
+nav {
+ background: white;
+ padding: 15px;
+ text-align: center;
+ border-bottom: 1px solid #ddd;
+}
+
+nav a {
+ color: #2f6b3f;
+ text-decoration: none;
+ margin: 0 10px;
+ font-weight: bold;
+}
+
+.container {
+ max-width: 1100px;
+ margin: auto;
+ padding: 25px;
+}
+
+.hero {
+ background: white;
+ border-radius: 15px;
+ padding: 30px;
+ margin-bottom: 25px;
+ text-align: center;
+}
+
+.hero h2 {
+ color: #2f6b3f;
+ font-size: 30px;
+}
+
+.button {
+ display: inline-block;
+ background: #5b8c51;
+ color: white;
+ padding: 12px 25px;
+ border-radius: 25px;
+ text-decoration: none;
+ margin-top: 15px;
+}
+
+.section {
+ background: white;
+ border-radius: 15px;
+ padding: 25px;
+ margin-bottom: 25px;
+}
+
+.section h2 {
+ color: #2f6b3f;
+ margin-bottom: 15px;
+}
+
+.cards {
+ display: grid;
+ grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+ gap: 20px;
+}
+
+.card {
+ background: #f1f6ee;
+ padding: 20px;
+ border-radius: 12px;
+}
+
+.card h3 {
+ color: #2f6b3f;
+  </head>
 
 <body>
 
-  <!-- HEADER -->
-  <header>
-    <div class="nav">
-      <a href="#" class="logo">
-        SmartChoice<span>Finds</span>
-      </a>
-
-      <nav>
-        <a href="#categories">Categories</a>
-        <a href="#featured">Featured</a>
-        <a href="#why">Why Us</a>
-        <a href="#about">About</a>
-      </nav>
-    </div>
-  </header>
-
-
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-inner">
-
-      <div class="eyebrow">Discover • Compare • Choose</div>
-
-      <h1>
-        Smart Finds.<br>
-        <span>Better Choices.</span>
-      </h1>
-
-      <p>
-        Discover useful products, everyday essentials, home finds,
-        and smart picks worth knowing about.
-      </p>
-
-      <div class="buttons">
-        <a href="#featured" class="btn btn-gold">
-          Explore Our Finds
-        </a>
-
-        <a href="#categories" class="btn btn-outline">
-          Browse Categories
-        </a>
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- CATEGORIES -->
-  <section class="categories" id="categories">
-
-    <div class="container">
-
-      <div class="section-heading">
-        <h2>Shop Smarter</h2>
-        <p>
-          Explore categories designed to make finding useful products
-          easier.
-        </p>
-      </div>
+<header>
+<h1>SmartChoiceFinds</h1>
+<p>Smart Finds. Better Choices.</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#deals">Deals</a>
+<a href="#reviews">Reviews</a>
+<a href="#about">About</a>
+</nav>
 
-      <div class="category-grid">
+<div class="container">
 
-        <div class="category">
-          <div class="category-icon">🏠</div>
-          <h3>Home Finds</h3>
-          <p>Useful products for making your home better.</p>
-        </div>
+<section class="hero" id="home">
+<h2>Find Products That Make Life Easier</h2>
+<p>
+We search for useful products, smart home ideas, and family-friendly finds
+to help you make better buying decisions.
+</p>
 
-        <div class="category">
-          <div class="category-icon">✨</div>
-          <h3>Everyday Essentials</h3>
-          <p>Practical products you can use every day.</p>
-        </div>
+<a class="button" href="#deals">Explore Finds</a>
 
-        <div class="category">
-          <div class="category-icon">🔧</div>
-          <h3>Tools & DIY</h3>
-          <p>Helpful tools and products for projects around the home.</p>
-        </div>
+</section>
 
-        <div class="category">
-          <div class="category-icon">🛋️</div>
-          <h3>Furniture & Decor</h3>
-          <p>Ideas for creating a more comfortable space.</p>
-        </div>
 
-        <div class="category">
-          <div class="category-icon">🍳</div>
-          <h3>Kitchen Finds</h3>
-          <p>Smart products for cooking and everyday kitchen life.</p>
-        </div>
+<section class="section" id="deals">
 
-        <div class="category">
-          <div class="category-icon">💡</div>
-          <h3>Smart Picks</h3>
-          <p>Interesting products that solve everyday problems.</p>
-        </div>
+<h2>Shop Smart Categories</h2>
 
-      </div>
-    </div>
-  </section>
+<div class="cards">
 
+<div class="card">
+<h3>🏠 Home Improvement</h3>
+<p>
+Tools, storage, appliances, and home upgrade ideas.
+</p>
+<p>
+Partner stores: Home Depot, Lowe's
+</p>
+</div>
 
-  <!-- FEATURED FINDS -->
-  <section class="featured" id="featured">
 
-    <div class="container">
+<div class="card">
+<h3>🛒 Everyday Deals</h3>
+<p>
+Budget-friendly products for your home and family.
+</p>
+<p>
+Partner stores: Walmart, Target
+</p>
+</div>
 
-      <div class="section-heading">
-        <h2>Featured Finds</h2>
-        <p>
-          A growing collection of products we're highlighting for
-          their usefulness, convenience, or value.
-        </p>
-      </div>
 
-      <div class="find-grid">
+<div class="card">
+<h3>🏡 Home & Lifestyle</h3>
+<p>
+Furniture, organization, kitchen, and smart home finds.
+</p>
+<p>
+Partner stores: Costco and more
+</p>
+</div>
 
-        <article class="find-card">
-          <div class="product-placeholder">🏡</div>
 
-          <div class="find-content">
-            <div class="tag">Home</div>
+<div class="card">
+<h3>⭐ Product Reviews</h3>
+<p>
+Helpful comparisons and recommendations before you buy.
+</p>
+</div>
 
-            <h3>Home Improvement Picks</h3>
 
-            <p>
-              Explore products that can help make your home
-              more comfortable and functional.
-            </p>
+</div>
 
-            <a href="#" class="learn">View Find →</a>
-          </div>
-        </article>
+</section>
+}
 
+</style>
+<section class="section" id="reviews">
 
-        <article class="find-card">
-          <div class="product-placeholder">🔨</div>
+<h2>Featured Guides & Reviews</h2>
 
-          <div class="find-content">
-            <div class="tag">DIY</div>
+<div class="cards">
 
-            <h3>Tools Worth Checking Out</h3>
+<div class="card">
+<h3>Best Home Organization Ideas</h3>
+<p>
+Discover products that help keep your home cleaner, simpler, and more organized.
+</p>
+</div>
 
-            <p>
-              Discover useful tools and equipment for projects,
-              repairs, and everyday tasks.
-            </p>
+<div class="card">
+<h3>Family-Friendly Finds</h3>
+<p>
+Helpful products chosen with busy families in mind.
+</p>
+</div>
 
-            <a href="#" class="learn">View Find →</a>
-          </div>
-        </article>
+<div class="card">
+<h3>Smart Shopping Tips</h3>
+<p>
+Learn how to compare products and find better value before buying.
+</p>
+</div>
 
+</div>
 
-        <article class="find-card">
-          <div class="product-placeholder">✨</div>
+</section>
 
-          <div class="find-content">
-            <div class="tag">Everyday</div>
 
-            <h3>Smart Everyday Products</h3>
+<section class="section" id="about">
 
-            <p>
-              Simple products that can make everyday routines
-              easier and more convenient.
-            </p>
+<h2>About SmartChoiceFinds</h2>
 
-            <a href="#" class="learn">View Find →</a>
-          </div>
-        </article>
+<p>
+SmartChoiceFinds helps families discover useful products, home solutions,
+and smart shopping ideas. Our goal is to make finding the right products
+easier by sharing helpful recommendations and comparisons.
+</p>
 
-      </div>
-    </div>
-  </section>
+</section>
 
 
-  <!-- WHY SMARTCHOICEFINDs -->
-  <section class="why" id="why">
+<section class="section">
 
-    <div class="container">
+<h2>Affiliate Disclosure</h2>
 
-      <div class="section-heading">
-        <h2>Why SmartChoiceFinds?</h2>
-        <p>
-          We're building a simple place to discover products
-          without making shopping complicated.
-        </p>
-      </div>
+<p>
+SmartChoiceFinds participates in affiliate programs. 
+This means we may earn a commission when you purchase products through
+some links on our website, at no extra cost to you.
+</p>
 
-      <div class="why-grid">
+</section>
 
-        <div class="why-card">
-          <div class="number">01</div>
-          <h3>Useful Finds</h3>
-          <p>
-            We focus on products that can serve a practical purpose
-            in everyday life.
-          </p>
-        </div>
 
-        <div class="why-card">
-          <div class="number">02</div>
-          <h3>Easy Discovery</h3>
-          <p>
-            Our goal is to make discovering interesting products
-            simple and enjoyable.
-          </p>
-        </div>
+</div>
 
-        <div class="why-card">
-          <div class="number">03</div>
-          <h3>Smart Choices</h3>
-          <p>
-            We highlight products and ideas to help you make
-            informed purchasing decisions.
-          </p>
-        </div>
 
-      </div>
-    </div>
-  </section>
+<footer style="background:#2f6b3f;color:white;text-align:center;padding:20px;">
+<p>© 2026 SmartChoiceFinds. All rights reserved.</p>
+</footer>
 
-
-  <!-- ABOUT -->
-  <section class="about" id="about">
-
-    <div class="about-box">
-
-      <div class="eyebrow">About SmartChoiceFinds</div>
-
-      <h2>Find Something Worth Having.</h2>
-
-      <p>
-        SmartChoiceFinds was created to help people discover
-        useful products for their homes and everyday lives.
-      </p>
-
-      <p>
-        We're constantly exploring products, ideas, and solutions
-        that can make life a little easier.
-      </p>
-
-      <a href="#featured" class="btn btn-gold">
-        Explore the Finds
-      </a>
-
-    </div>
-  </section>
-
-
-  <!-- JOIN -->
-  <section class="join">
-
-    <div class="join-box">
-
-      <div class="eyebrow">Stay in the know</div>
-
-      <h2>More Smart Finds Are Coming.</h2>
-
-      <p>
-        Check back as we continue adding useful products,
-        guides, and shopping ideas.
-      </p>
-
-      <a href="#featured" class="btn btn-gold">
-        See Featured Finds
-      </a>
-
-    </div>
-  </section>
-
-
-  <!-- AFFILIATE DISCLOSURE -->
-  <section class="disclosure">
-
-    <p>
-      Affiliate Disclosure: SmartChoiceFinds may earn a commission
-      when you purchase products through certain links on this website.
-      This does not change the price you pay. Product availability,
-      prices, and details may change and should be confirmed with the
-      retailer before purchasing.
-    </p>
-
-  </section>
-
-
-  <!-- FOOTER -->
-  <footer>
-
-    <div class="logo">
-      SmartChoice<span>Finds</span>
-    </div>
-
-    <div class="footer-links">
-      <a href="#about">About</a>
-      <a href="#categories">Categories</a>
-      <a href="#featured">Featured Finds</a>
-      <a href="#why">Why Us</a>
-    </div>
-
-    <p>
-      © 2026 SmartChoiceFinds. All rights reserved.
-    </p>
-
-  </footer>
 
 </body>
 </html>
